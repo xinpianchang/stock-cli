@@ -13,9 +13,9 @@ curl -fsSL https://raw.githubusercontent.com/xinpianchang/stock-cli/main/distrib
 ## 2. 下载、校验并安装
 
 ```sh
-# 1) 从 distribution.json 取出 url 和 sha256，下载并校验
-curl -fsSL -o xpc-stock-cli.zip "<assets.url>"
-shasum -a 256 xpc-stock-cli.zip   # 核对与 distribution.json 中 sha256 一致
+# 1) 从 distribution.json 取出 assets["xpc-stock-cli-v<版本>.zip"].url 和 sha256，下载并校验
+curl -fsSL -o xpc-stock-cli.zip "<assets[\"xpc-stock-cli-v<版本>.zip\"].url>"
+shasum -a 256 xpc-stock-cli.zip   # 核对与 distribution.json 中对应条目的 sha256 一致
 
 # 2) 解压并运行安装脚本（无需 sudo）
 unzip -q xpc-stock-cli.zip

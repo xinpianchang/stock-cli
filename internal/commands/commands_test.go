@@ -590,3 +590,19 @@ func TestDownloadRefererTrustResolveDestAndSelfUpdate(t *testing.T) {
 		t.Fatalf("expected invalid_manifest for HTTP manifest, got %d: %s", code, out.String())
 	}
 }
+
+func TestSearchHelpExcludesTemplateType(t *testing.T) {
+	app, out, _ := newTestApp(t, "https://stock.xinpianchang.com")
+	if code := Run(context.Background(), []string{"search", "--help"}, app); code != 0 {
+		t.Fatalf("search --help failed (%d): %s", code, out.String())
+	}
+	help := out.String()
+	if strings.Contains(help, "template") {
+		t.Fatalf("search --help must not advertise unsupported type template:\n%s", help)
+	}
+	for _, typ := range []string{"footage", "ae", "music", "photo", "illustration", "sfx"} {
+		if !strings.Contains(help, typ) {
+			t.Fatalf("search --help missing valid type %q:\n%s", typ, help)
+		}
+	}
+}

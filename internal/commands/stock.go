@@ -108,7 +108,7 @@ func (a *App) searchCmd() *cobra.Command {
 		},
 	}
 	cmd.Flags().StringVar(&q, "q", "", "搜索关键词（≤60 字，长句建议拆成短词）")
-	cmd.Flags().StringVar(&typ, "type", "footage", "素材类型：footage / ae / music / photo / illustration / sfx / template")
+	cmd.Flags().StringVar(&typ, "type", "footage", "素材类型：footage / ae / music / photo / illustration / sfx")
 	cmd.Flags().IntVar(&page, "page", 1, "页码")
 	cmd.Flags().IntVar(&pageSize, "page-size", 20, "每页条数（最大 60）")
 	cmd.Flags().BoolVar(&realOnly, "real-only", false, "只要实拍，排除 AI 生成")
