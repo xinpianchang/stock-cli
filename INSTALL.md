@@ -8,7 +8,7 @@
 curl -fsSL https://raw.githubusercontent.com/xinpianchang/stock-cli/main/distribution.json
 ```
 
-清单中包含当前最新正式版本号（如 `0.1.0`）、发布包 `xpc-stock-cli-v<版本>.zip` 下载地址与 `sha256` 校验值。
+清单中包含当前最新正式版本号（如 `0.1.1`）、发布包 `xpc-stock-cli-v<版本>.zip` 下载地址与 `sha256` 校验值。
 
 ## 2. 下载、校验并安装
 

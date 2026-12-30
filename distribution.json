@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "name": "xpc-stock",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "server": "https://stock.xinpianchang.com",
   "install_url": "https://github.com/xinpianchang/stock-cli/blob/main/INSTALL.md",
   "assets": {
-    "xpc-stock-cli-v0.1.0.zip": {
-      "url": "https://github.com/xinpianchang/stock-cli/releases/download/v0.1.0/xpc-stock-cli-v0.1.0.zip",
-      "sha256": "991f55264d69d1a80aeb51d4e06d1d2fe2128fbb7300da5fd34edaa7471ed48d"
+    "xpc-stock-cli-v0.1.1.zip": {
+      "url": "https://github.com/xinpianchang/stock-cli/releases/download/v0.1.1/xpc-stock-cli-v0.1.1.zip",
+      "sha256": "ecdabcc3bea2e7743997da6607576b984f401ec35d5753256773508d47215144"
     }
   }
 }

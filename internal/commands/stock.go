@@ -510,6 +510,10 @@ func (a *App) downloadFile(ctx context.Context, req client.Request, outPath stri
 		return client.Failure("invalid_response", "下载地址无效", client.ExitGeneral)
 	}
 	dlReq.Header.Set("User-Agent", client.UserAgent())
+	referer := strings.TrimRight(s.Client.Base, "/") + "/"
+	if isTrustedRefererHost(u.Hostname(), s.Client.Base) {
+		dlReq.Header.Set("Referer", referer)
+	}
 	dlClient := &http.Client{
 		Timeout: 2 * time.Hour,
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
@@ -518,6 +522,11 @@ func (a *App) downloadFile(ctx context.Context, req client.Request, outPath stri
 			}
 			if !isAllowedDownloadURL(req.URL) {
 				return client.Failure("download_unavailable", "下载重定向到非 HTTPS 地址，已拒绝", client.ExitGeneral)
+			}
+			if isTrustedRefererHost(req.URL.Hostname(), s.Client.Base) {
+				req.Header.Set("Referer", referer)
+			} else {
+				req.Header.Del("Referer")
 			}
 			return nil
 		},
@@ -593,6 +602,25 @@ func isAllowedDownloadURL(u *url.URL) bool {
 	if u.Scheme == "http" {
 		h := u.Hostname()
 		return h == "127.0.0.1" || h == "localhost" || h == "::1"
+	}
+	return false
+}
+
+func isTrustedRefererHost(host, serverBase string) bool {
+	h := strings.ToLower(strings.TrimSpace(host))
+	if h == "" {
+		return false
+	}
+	if h == "127.0.0.1" || h == "localhost" || h == "::1" {
+		return true
+	}
+	if h == "xpccdn.com" || strings.HasSuffix(h, ".xpccdn.com") || h == "xinpianchang.com" || strings.HasSuffix(h, ".xinpianchang.com") {
+		return true
+	}
+	if su, err := url.Parse(serverBase); err == nil {
+		if sh := strings.ToLower(strings.TrimSpace(su.Hostname())); sh != "" && h == sh {
+			return true
+		}
 	}
 	return false
 }

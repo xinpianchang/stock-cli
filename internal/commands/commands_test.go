@@ -65,8 +65,14 @@ func seedAuth(t *testing.T, app *App, sec *memSecrets) {
 }
 
 func TestSearchCartAndDownloadSafety(t *testing.T) {
+	var gotFileReferer string
 	var fileSrv *httptest.Server
 	fileSrv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotFileReferer = r.Header.Get("Referer")
+		if gotFileReferer == "" {
+			w.WriteHeader(http.StatusForbidden)
+			return
+		}
 		_, _ = w.Write([]byte("fake-mp4-binary-payload"))
 	}))
 	defer fileSrv.Close()
@@ -156,6 +162,9 @@ func TestSearchCartAndDownloadSafety(t *testing.T) {
 	code = Run(context.Background(), []string{"items", "preview", "FO123456", "--out", outDir}, app)
 	if code != 0 {
 		t.Fatalf("preview failed (exit %d): %s", code, out.String())
+	}
+	if gotFileReferer != apiSrv.URL+"/" {
+		t.Fatalf("expected Referer %q, got %q", apiSrv.URL+"/", gotFileReferer)
 	}
 	if strings.Contains(out.String(), "secret-signed-preview") || strings.Contains(out.String(), "auth_key") {
 		t.Fatalf("preview output leaked signed URL: %s", out.String())
